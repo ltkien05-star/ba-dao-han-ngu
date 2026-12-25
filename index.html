@@ -297,13 +297,39 @@
 
     <!-- ==================== TAB 1: KỊCH TRƯỜNG VẢ MẶT ==================== -->
     <section id="tab-drama" class="hidden space-y-6">
-      <!-- Arc Selector Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" id="arc-selector">
-        <!-- Rendered by JS -->
+      <!-- VIEW A: Genre Hub (Choose a Genre to open its dedicated Play Tab) -->
+      <div id="drama-genre-hub" class="space-y-4 animate-pop">
+        <div class="space-y-1">
+          <h2 class="text-xl sm:text-2xl font-black gold-gradient-text">Chọn Thể Loại Kịch Trường</h2>
+          <p class="text-xs sm:text-sm text-amber-200/70">Nhấn vào từng thể loại để mở không gian chơi riêng với nhiều kịch bản xuyên suốt và màn kết thúc vả mặt cực đã.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="arc-selector">
+          <!-- Rendered by JS -->
+        </div>
       </div>
 
-      <!-- Active Drama Stage -->
-      <div id="drama-stage-wrapper" class="glass-panel rounded-2xl overflow-hidden shadow-2xl shadow-black/60">
+      <!-- VIEW B: Dedicated Genre Play View (Story Selector + Continuous Drama Stage) -->
+      <div id="drama-play-view" class="hidden space-y-5 animate-pop">
+        <!-- Genre Top Header & Story Picker -->
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <button id="btn-back-genres" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-obsidian/80 hover:bg-velvet border border-gold-500/30 text-xs font-bold text-gold-300 cursor-pointer transition-all">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              <span>Chọn thể loại khác</span>
+            </button>
+            <span id="genre-view-title" class="text-sm sm:text-base font-extrabold gold-gradient-text"></span>
+          </div>
+          <!-- Storyline Tabs within this Genre -->
+          <div class="space-y-1.5">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-amber-200/60">Chọn kịch bản / câu chuyện trong thể loại này:</p>
+            <div id="story-selector" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Drama Stage -->
+        <div id="drama-stage-wrapper" class="glass-panel rounded-2xl overflow-hidden shadow-2xl shadow-black/60">
         <!-- Scene Hero Banner -->
         <div class="relative h-48 sm:h-60 w-full overflow-hidden">
           <img id="stage-backdrop" src="" alt="Bối cảnh kịch trường" class="w-full h-full object-cover object-center transition-all duration-500 scale-105" />
@@ -469,6 +495,7 @@
               </div>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>
@@ -703,6 +730,48 @@
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-xs px-4 py-3 rounded-xl bg-velvet border border-gold-400/50 text-xs sm:text-sm font-semibold text-gold-200 shadow-2xl animate-pop"></div>
+
+  <!-- Epic Climax Slap-Back Finale Modal -->
+  <div id="finale-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="relative glass-panel rounded-3xl max-w-lg w-full p-6 sm:p-8 text-center space-y-5 border-2 border-gold-400 shadow-2xl shadow-crimson-600/30 animate-pop overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-b from-crimson-600/20 via-transparent to-gold-500/15 pointer-events-none"></div>
+      <div class="relative space-y-4">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-crimson-600 to-amber-600 text-white text-xs font-black uppercase tracking-widest shadow-lg border border-gold-300/60">
+          <span>💥 ĐẠI KẾT CỤC · VẢ MẶT TOÀN TẬP 💥</span>
+        </div>
+        <div class="space-y-1">
+          <p class="font-serifsc text-4xl sm:text-5xl font-black gold-gradient-text tracking-widest">大获全胜</p>
+          <h3 id="finale-story-title" class="text-lg sm:text-xl font-extrabold text-white"></h3>
+          <p id="finale-subtitle" class="text-xs sm:text-sm text-amber-200/80"></p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-obsidian/80 border border-gold-400/40 space-y-2 text-left">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Đòn chốt hạ huyền thoại:</span>
+            <button id="btn-finale-speak" type="button" class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gold-500/20 hover:bg-gold-500/30 border border-gold-400/40 text-[11px] font-bold text-gold-200 cursor-pointer">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Nghe lại
+            </button>
+          </div>
+          <p id="finale-killer-zh" class="font-serifsc text-lg sm:text-xl font-bold text-gold-300"></p>
+          <p id="finale-killer-pinyin" class="pinyin-text text-xs text-amber-200/85"></p>
+          <p id="finale-killer-vi" class="text-xs sm:text-sm text-white/90 italic"></p>
+        </div>
+
+        <div class="flex items-center justify-center gap-3">
+          <span class="px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-extrabold text-sm">+200 Khí Chất Thưởng Kết Màn!</span>
+        </div>
+
+        <div class="flex items-center justify-center gap-2.5 pt-2 flex-wrap">
+          <button id="btn-finale-next-story" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 text-obsidian font-extrabold text-xs sm:text-sm shadow-lg cursor-pointer">
+            Chơi kịch bản tiếp theo →
+          </button>
+          <button id="btn-finale-back-genres" type="button" class="px-4 py-2.5 rounded-xl bg-velvet hover:bg-velvet/80 border border-gold-500/30 text-amber-100 font-bold text-xs sm:text-sm cursor-pointer">
+            Về danh sách thể loại
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Voice Settings Modal -->
   <div id="voice-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
@@ -2113,6 +2182,535 @@
       }
     ];
 
+    // Additional continuous storylines per genre (each culminates in an epic slap-back finale!)
+    const EXTRA_STORIES = {
+      ceo: {
+        id: 'ceo-s2',
+        title: 'Kịch bản 2: Đêm Đấu Giá Tỷ Đô & Cú Thâu Tóm Ngân Hàng',
+        summary: 'Đối thủ liên thủ ép nợ công ty bạn, nhưng không ngờ bạn chính là chủ nợ lớn nhất đứng sau hắn.',
+        stages: [
+          {
+            id: 'ceo2-1',
+            location: 'Sảnh Tiệc Tài Chính · Trước giờ mở thầu',
+            title: 'Màn 1: Đối thủ tung tin đồn công ty bạn sắp vỡ nợ',
+            narration: 'Tôn Tổng cố tình lớn tiếng trước mặt giới truyền thông rằng tập đoàn của bạn đã cạn dòng tiền.',
+            opponent: {
+              name: 'Tôn Tổng',
+              role: 'Đối thủ tung tin thất thiệt',
+              avatar: '😏',
+              zh: '听说你们资金链断了？今天是来借钱的吗？',
+              pinyin: 'Tīngshuō nǐmen zījīnliàn duàn le? Jīntiān shì lái jièqián de ma?',
+              vi: 'Nghe nói chuỗi vốn công ty cậu đứt rồi à? Hôm nay tới đây để vay tiền sao?'
+            },
+            choices: [
+              {
+                zh: '与其操心我的账本，不如先看看你自己的股价吧。',
+                pinyin: 'Yǔqí cāoxīn wǒ de zhàngběn, bùrú xiān kànkan nǐ zìjǐ de gǔjià ba.',
+                vi: 'Thay vì lo cho sổ sách của tôi, chi bằng xem lại giá cổ phiếu của ông trước đi.',
+                tier: 'crit', xp: 140,
+                comment: 'ĐÒN PHẢN CÔNG ĐẲNG CẤP! Cấu trúc "与其 A，不如 B" (thay vì A, chi bằng B) vừa lạnh lùng vừa đánh trúng tử huyệt!',
+                reaction: { zh: '什么？！我的股票怎么突然跌停了？！', pinyin: 'Shénme?! Wǒ de gǔpiào zěnme tūrán diétíng le?!', vi: 'Cái gì?! Cổ phiếu của tôi sao bỗng nhiên giảm kịch sàn rồi?!' }
+              },
+              {
+                zh: '我们的财务状况其实还算稳定。',
+                pinyin: 'Wǒmen de cáiwù zhuàngkuàng qíshí hái suàn wěndìng.',
+                vi: 'Tình hình tài chính của chúng tôi thực ra vẫn khá ổn.',
+                tier: 'weak', xp: 20,
+                comment: 'Giải thích yếu ớt trước truyền thông chỉ khiến hắn càng lấn tới!',
+                reaction: { zh: '哈哈，死鸭子嘴硬！', pinyin: 'Hāhā, sǐ yāzi zuǐyìng!', vi: 'Haha, vịt chết còn cứng mỏ!' }
+              },
+              {
+                zh: '谣言止于智者，孙总请慎言。',
+                pinyin: 'Yáoyán zhǐyú zhìzhě, Sūnzǒng qǐng shènyán.',
+                vi: 'Tin đồn dừng lại ở người trí tuệ, Tôn Tổng xin cẩn trọng lời nói.',
+                tier: 'mid', xp: 70,
+                comment: 'Rất nhã nhặn, nhưng chưa làm hắn hoảng loạn!',
+                reaction: { zh: '呵，我们走着瞧！', pinyin: 'Hē, wǒmen zǒuzheqiáo!', vi: 'Hừ, chúng ta cứ chờ xem!' }
+              }
+            ],
+            breakdown: {
+              bestIdx: 0,
+              vocab: [
+                { zh: '与其……不如……', pinyin: 'yǔqí…… bùrú……', hv: 'Dữ kỳ... bất như...', vi: 'Thay vì... chi bằng...' },
+                { zh: '资金链', pinyin: 'zījīnliàn', hv: 'Tư kim liên', vi: 'Dòng tiền / Chuỗi vốn' },
+                { zh: '跌停', pinyin: 'diétíng', hv: 'Điệt đình', vi: 'Giảm kịch sàn (chứng khoán)' }
+              ],
+              note: 'Cặp liên từ "与其 A，不如 B" cực kỳ đắt giá để phản đòn thông minh trong công việc lẫn thương trường.'
+            }
+          },
+          {
+            id: 'ceo2-2',
+            location: 'Phòng Đấu Thầu Số 1 · Giờ G',
+            title: 'Màn 2: Hắn gọi giám đốc ngân hàng tới đòi siết nợ bạn',
+            narration: 'Tôn Tổng đắc ý ra hiệu cho giám đốc ngân hàng bước vào, định ép bạn phải rút lui khỏi dự án đất vàng.',
+            opponent: {
+              name: 'Tôn Tổng',
+              role: 'Tưởng mình đã nắm chắc phần thắng',
+              avatar: '😈',
+              zh: '银行已经停了你的贷款，我看你怎么竞标！',
+              pinyin: 'Yínháng yǐjīng tíng le nǐ de dàikuǎn, wǒ kàn nǐ zěnme jìngbiāo!',
+              vi: 'Ngân hàng đã cắt khoản vay của cậu rồi, tôi xem cậu đấu thầu kiểu gì!'
+            },
+            choices: [
+              {
+                zh: '巧了，我刚把这家银行买下来了。现在，我才是你的债主。',
+                pinyin: 'Qiǎo le, wǒ gāng bǎ zhè jiā yínháng mǎi xiàlái le. Xiànzài, wǒ cái shì nǐ de zhàizhǔ.',
+                vi: 'Trùng hợp thật, tôi vừa mua đứt ngân hàng này rồi. Giờ tôi mới là chủ nợ của ông.',
+                tier: 'crit', xp: 180,
+                comment: 'ĐẠI KẾT CỤC VẢ MẶT TỶ ĐÔ! Mua đứt luôn ngân hàng chủ nợ, lật ngược thế cờ khiến Tôn Tổng sụp đổ hoàn toàn trước toàn bộ hội trường!',
+                reaction: { zh: '不、不可能！行长怎么在向你鞠躬？！', pinyin: 'Bù, bù kěnéng! Hángzhǎng zěnme zài xiàng nǐ jūgōng?!', vi: 'Không... không thể nào! Sao giám đốc ngân hàng lại đang cúi chào cậu?!' }
+              },
+              {
+                zh: '我还有别的银行可以合作。',
+                pinyin: 'Wǒ hái yǒu biéde yínháng kěyǐ hézuò.',
+                vi: 'Tôi vẫn còn ngân hàng khác để hợp tác.',
+                tier: 'mid', xp: 75,
+                comment: 'Ổn nhưng chưa đủ cú twist tổng tài mua cả ngân hàng!',
+                reaction: { zh: '等他们审批下来，地早就是我的了！', pinyin: 'Děng tāmen shěnpī xiàlái, dì zǎojiù shì wǒ de le!', vi: 'Đợi họ duyệt xong thì mảnh đất đã là của tôi rồi!' }
+              },
+              {
+                zh: '请行长再通融几天吧。',
+                pinyin: 'Qǐng hángzhǎng zài tōngróng jǐ tiān ba.',
+                vi: 'Xin giám đốc ngân hàng châm chước thêm vài ngày.',
+                tier: 'weak', xp: 20,
+                comment: 'Tổng tài tuyệt đối không bao giờ cúi đầu xin xỏ!',
+                reaction: { zh: '哈哈哈哈，滚出竞标室吧！', pinyin: 'Hāhāhāhā, gǔn chū jìngbiāoshì ba!', vi: 'Hahaha, cút khỏi phòng đấu thầu đi!' }
+              }
+            ],
+            breakdown: {
+              bestIdx: 0,
+              vocab: [
+                { zh: '竞标', pinyin: 'jìngbiāo', hv: 'Cạnh tiêu', vi: 'Đấu thầu' },
+                { zh: '债主', pinyin: 'zhàizhǔ', hv: 'Trái chủ', vi: 'Chủ nợ' },
+                { zh: '鞠躬', pinyin: 'jūgōng', hv: 'Cúc cung', vi: 'Cúi người chào kính cẩn' }
+              ],
+              note: 'Cú chốt "现在，我才是你的债主" (Bây giờ tôi mới là chủ nợ của ông) kết hợp câu chữ 把 tạo nên màn vả mặt đỉnh cao!'
+            }
+          }
+        ]
+      },
+      palace: {
+        id: 'palace-s2',
+        title: 'Kịch bản 2: Đêm Trung Thu — Lật Tẩy Kẻ Tráo Lễ Vật',
+        summary: 'Phi tần ác độc đánh tráo cống phẩm dâng Hoàng Thái Hậu hòng đẩy bạn vào chỗ chết ngay giữa yến tiệc.',
+        stages: [
+          {
+            id: 'palace2-1',
+            location: 'Cung Từ Ninh · Yến tiệc Trung Thu',
+            title: 'Màn 1: Hộp lễ vật của bạn bị đổi thành tượng đất vỡ',
+            narration: 'Giữa trăm quan và lục cung, Thục Phi cười nham hiểm mở hộp lễ vật bạn dâng lên Hoàng Thái Hậu, bên trong chỉ là mảnh vỡ.',
+            opponent: {
+              name: 'Thục Phi',
+              role: 'Kẻ đứng sau vụ đánh tráo',
+              avatar: '🦚',
+              zh: '妹妹好大的胆子，竟敢用破烂物件敷衍太后！',
+              pinyin: 'Mèimei hǎo dà de dǎnzi, jìnggǎn yòng pòlàn wùjiàn fūyǎn Tàihòu!',
+              vi: 'Muội muội gan lớn thật, dám dùng đồ rách nát qua loa với Thái Hậu!'
+            },
+            choices: [
+              {
+                zh: '姐姐莫急，这盒底的沉香粉，可是淑妃宫里独有的吧？',
+                pinyin: 'Jiějie mò jí, zhè hédǐ de chénxiāngfěn, kěshì Shūfēi gōnglǐ dúyǒu de ba?',
+                vi: 'Tỷ tỷ chớ vội, lớp bột trầm hương dưới đáy hộp này chẳng phải là vật độc quyền cung Thục Phi sao?',
+                tier: 'crit', xp: 150,
+                comment: 'BẮT TẠI TRẬN! Một câu hỏi nhẹ tựa lông hồng mà vạch trần ngay dấu vết kẻ đánh tráo!',
+                reaction: { zh: '你……你胡说！那只是沾上的灰尘！', pinyin: 'Nǐ…… nǐ húshuō! Nà zhǐshì zhānshàng de huīchén!', vi: 'Ngươi... ngươi nói bậy! Đó chỉ là bụi dính vào thôi!' }
+              },
+              {
+                zh: '太后明鉴，这不是臣妾准备的！',
+                pinyin: 'Tàihòu míngjiàn, zhè búshì chénqiè zhǔnbèi de!',
+                vi: 'Thái Hậu minh giám, đây không phải thứ thần thiếp chuẩn bị!',
+                tier: 'mid', xp: 65,
+                comment: 'Kêu oan đúng nhưng chưa có đòn phản sát khiến Thục Phi chột dạ.',
+                reaction: { zh: '不是你准备的，难道它自己飞进去的？', pinyin: 'Búshì nǐ zhǔnbèi de, nándào tā zìjǐ fēi jìnqù de?', vi: 'Không phải ngươi chuẩn bị, chẳng lẽ nó tự bay vào à?' }
+              },
+              {
+                zh: '臣妾该死，请太后责罚。',
+                pinyin: 'Chénqiè gāisǐ, qǐng Tàihòu zéfá.',
+                vi: 'Thần thiếp đáng chết, xin Thái Hậu trách phạt.',
+                tier: 'weak', xp: 15,
+                comment: 'Nhận tội oan là rơi thẳng vào bẫy của Thục Phi!',
+                reaction: { zh: '太后，如此大不敬，当即刻降位！', pinyin: 'Tàihòu, rúcǐ dàbújìng, dāng jíkè jiàngwèi!', vi: 'Thái Hậu, đại bất kính thế này phải lập tức giáng vị!' }
+              }
+            ],
+            breakdown: {
+              bestIdx: 0,
+              vocab: [
+                { zh: '敷衍', pinyin: 'fūyǎn', hv: 'Phu diễn', vi: 'Làm qua loa, đối phó' },
+                { zh: '独有', pinyin: 'dúyǒu', hv: 'Độc hữu', vi: 'Độc quyền, chỉ riêng có' },
+                { zh: '莫急', pinyin: 'mò jí', hv: 'Mạc cấp', vi: 'Đừng vội' }
+              ],
+              note: 'Cụm "可是……的吧？" dùng để hỏi ngược đầy tự tin khi đã nắm chắc chứng cứ trong tay.'
+            }
+          },
+          {
+            id: 'palace2-2',
+            location: 'Cung Từ Ninh · Giây phút lật bài ngửa',
+            title: 'Màn 2: Chốt hạ trước Hoàng Thượng & Thái Hậu',
+            narration: 'Thục Phi vẫn cố chối cãi. Bạn mỉm cười vỗ tay gọi cung nữ mang bức tranh ngọc bích thật cùng kẻ nội gián đã bị bạn thu phục ra đối chất.',
+            opponent: {
+              name: 'Thục Phi',
+              role: 'Cố chấp chối tội đến cùng',
+              avatar: '🐍',
+              zh: '你没有证据，休想血口喷人！',
+              pinyin: 'Nǐ méiyǒu zhèngjù, xiūxiǎng xuèkǒu pēnrén!',
+              vi: 'Ngươi không có chứng cứ, đừng hòng ngậm máu phun người!'
+            },
+            choices: [
+              {
+                zh: '证人与真品皆在殿外。姐姐，这出戏，该落幕了。',
+                pinyin: 'Zhèngrén yǔ zhēnpǐn jiē zài diànwài. Jiějie, zhè chū xì, gāi luòmù le.',
+                vi: 'Nhân chứng và vật thật đều đang ở ngoài điện. Tỷ tỷ à, vở kịch này nên hạ màn rồi.',
+                tier: 'crit', xp: 180,
+                comment: 'ĐẠI KẾT CỤC HẬU CUNG CỰC ĐÃ! Câu chốt "这出戏，该落幕了" (Vở kịch này nên hạ màn rồi) vang lên, Thục Phi bị tước phong hiệu ngay tại chỗ!',
+                reaction: { zh: '皇上饶命！臣妾一时糊涂啊！', pinyin: 'Huángshang ráomìng! Chénqiè yìshí hútú a!', vi: 'Hoàng thượng tha mạng! Thần thiếp nhất thời hồ đồ!' }
+              },
+              {
+                zh: '那请皇上派人去搜淑妃的宫殿吧。',
+                pinyin: 'Nà qǐng Huángshang pàirén qù sōu Shūfēi de gōngdiàn ba.',
+                vi: 'Vậy xin Hoàng thượng phái người đi lục soát cung Thục Phi.',
+                tier: 'mid', xp: 75,
+                comment: 'Chặt chẽ nhưng chưa có khí thế áp đảo của màn chốt hạ!',
+                reaction: { zh: '搜就搜，本宫不怕！', pinyin: 'Sōu jiù sōu, běngōng bú pà!', vi: 'Soát thì soát, bổn cung không sợ!' }
+              },
+              {
+                zh: '既然姐姐不承认，那就算了吧。',
+                pinyin: 'Jìrán jiějie bù chéngrèn, nà jiù suàn le ba.',
+                vi: 'Nếu tỷ tỷ đã không nhận thì thôi vậy.',
+                tier: 'weak', xp: 15,
+                comment: 'Tha cho kẻ hại mình trong hậu cung là tự chuốc họa!',
+                reaction: { zh: '哼，本来就是你冤枉本宫！', pinyin: 'Hēng, běnlái jiùshì nǐ yuānwang běngōng!', vi: 'Hừ, vốn dĩ là ngươi vu oan cho bổn cung!' }
+              }
+            ],
+            breakdown: {
+              bestIdx: 0,
+              vocab: [
+                { zh: '血口喷人', pinyin: 'xuèkǒu pēnrén', hv: 'Huyết khẩu phún nhân', vi: 'Ngậm máu phun người (vu khống ác ý)' },
+                { zh: '证人', pinyin: 'zhèngrén', hv: 'Chứng nhân', vi: 'Nhân chứng' },
+                { zh: '落幕', pinyin: 'luòmù', hv: 'Lạc mạc', vi: 'Hạ màn, kết thúc' }
+              ],
+              note: '"这出戏，该落幕了" (Vở kịch này nên hạ màn rồi) là câu chốt hạ vả mặt siêu kinh điển dùng được cho mọi thể loại!'
+            }
+          }
+        ]
+      },
+      slap: {
+        id: 'slap-s2',
+        title: 'Kịch bản 2: Họp Lớp 10 Năm — Lộ Thân Phận Chủ Tịch',
+        summary: 'Lớp trưởng khoe giàu chèn ép bạn trả hóa đơn tiệc 50 vạn tệ, không ngờ cả khách sạn 6 sao này đều là của bạn.',
+        stages: [
+          {
+            id: 'slap2-1',
+            location: 'Khách sạn Hoàng Gia · Phòng VIP họp lớp',
+            title: 'Màn 1: Lớp trưởng khoe chìa khóa siêu xe, mỉa mai bạn',
+            narration: 'Bạn đi xe bình dân tới họp lớp. Lớp trưởng ném chìa khóa siêu xe lên bàn rồi quay sang cười khẩy trước mặt cả lớp.',
+            opponent: {
+              name: 'Lớp trưởng Trương',
+              role: 'Chiến thần khoe giàu thích dìm bạn cũ',
+              avatar: '🕶️',
+              zh: '十年没见，你连辆像样的车都买不起，真是混得惨啊！',
+              pinyin: 'Shí nián méi jiàn, nǐ lián liàng xiàngyàng de chē dōu mǎi bu qǐ, zhēnshì hùn de cǎn a!',
+              vi: 'Mười năm không gặp, ngay cả chiếc xe ra hồn cậu cũng không mua nổi, đúng là sống thảm thật!'
+            },
+            choices: [
+              {
+                zh: '低调惯了，毕竟真正有底气的人，不需要靠车标证明自己。',
+                pinyin: 'Dīdiào guàn le, bìjìng zhēnzhèng yǒu dǐqì de rén, bù xūyào kào chēbiāo zhèngmíng zìjǐ.',
+                vi: 'Sống kín tiếng quen rồi, suy cho cùng người thực sự có thực lực chẳng cần dựa vào logo xe để chứng minh mình.',
+                tier: 'crit', xp: 145,
+                comment: 'ĐÁNH THẲNG VÀO LÒNG TỰ ÁI! Câu nói thâm thúy khiến cả bàn tiệc vỗ tay ngầm còn lớp trưởng đỏ mặt tía tai!',
+                reaction: { zh: '呵，穷人最爱找这种借口！', pinyin: 'Hē, qióngrén zuì ài zhǎo zhè zhǒng jièkǒu!', vi: 'Hừ, người nghèo thích tìm mấy cái cớ này nhất!' }
+              },
+              {
+                zh: '能代步就行了，我不在乎牌子。',
+                pinyin: 'Néng dàibù jiù xíng le, wǒ bú zàihu páizi.',
+                vi: 'Đi lại được là ổn rồi, tôi không quan tâm thương hiệu.',
+                tier: 'mid', xp: 65,
+                comment: 'Bình tĩnh nhưng hơi nhẹ so với sự ngạo mạn của hắn.',
+                reaction: { zh: '买不起就直说嘛！', pinyin: 'Mǎi bu qǐ jiù zhíshuō ma!', vi: 'Không mua nổi thì cứ nói thẳng đi!' }
+              },
+              {
+                zh: '我最近确实手头有点紧。',
+                pinyin: 'Wǒ zuìjìn quèshí shǒutóu yǒudiǎn jǐn.',
+                vi: 'Dạo này tôi đúng là hơi kẹt tiền.',
+                tier: 'weak', xp: 15,
+                comment: 'Đừng bao giờ tự nhận yếu trước kẻ thích khoe khoang!',
+                reaction: { zh: '哈哈哈，待会儿餐费你可别逃单啊！', pinyin: 'Hāhāhā, dāihuìr cānfèi nǐ kě bié táodān a!', vi: 'Hahaha, lát nữa tiền ăn đừng có trốn thanh toán nhé!' }
+              }
+            ],
+            breakdown: {
+              bestIdx: 0,
+              vocab: [
+                { zh: '低调', pinyin: 'dīdiào', hv: 'Đê điệu', vi: 'Kín tiếng, khiêm tốn, không phô trương' },
+                { zh: '底气', pinyin: 'dǐqì', hv: 'Để khí', vi: 'Nội lực, sự tự tin từ thực lực thật' },
+                { zh: '买不起', pinyin: 'mǎi bu qǐ', hv: 'Mãi bất khởi', vi: 'Không mua nổi' }
+              ],
+              note: '"低调" (kín tiếng) là từ cực kỳ phổ biến khi diễn tả người giàu ngầm trong tiếng Trung.'
+            }
+          },
+          {
+            id: 'slap2-2',
+            location: 'Phòng VIP · Lúc thanh toán hóa đơn 50 vạn tệ',
+            title: 'Màn 2: Hắn cố tình gọi rượu đắt nhất rồi đẩy hóa đơn cho bạn',
+            narration: 'Lớp trưởng gọi 10 chai rượu thượng hạng rồi cười độc ác đẩy hóa đơn 50 vạn tệ sang trước mặt bạn để làm bạn bẽ mặt.',
+            opponent: {
+              name: 'Lớp trưởng Trương',
+              role: 'Cười nhạo chờ bạn quỳ xin',
+              avatar: '😈',
+              zh: '五十万！刷不起卡的话，留下来刷盘子抵债吧！',
+              pinyin: 'Wǔshí wàn! Shuā bu qǐ kǎ de huà, liú xiàlái shuā pánzi dǐzhài ba!',
+              vi: 'Năm mươi vạn tệ! Không quẹt thẻ nổi thì ở lại rửa bát trừ nợ đi!'
+            },
+            choices: [
+              {
+                zh: '经理，把我名下这家酒店的贵宾免单卡拿来——顺便请张先生买单，他刚才点的酒不算我的。',
+                pinyin: 'Jīnglǐ, bǎ wǒ míngxià zhè jiā jiǔdiàn de guìbīn miǎndānkǎ nálái — shùnbiàn qǐng Zhāng xiānsheng mǎidān, tā gāngcái diǎn de jiǔ bú suàn wǒ de.',
+                vi: 'Quản lý, mang thẻ miễn phí của chủ khách sạn này ra đây — tiện thể mời anh Trương thanh toán, rượu anh ta gọi không tính vào tôi.',
+                tier: 'crit', xp: 185,
+                comment: 'ĐẠI KẾT CỤC HỌP LỚP ĐỈNH CAO! Quản lý cúi rạp gọi "Chủ tịch!", lớp trưởng mặt cắt không còn giọt máu phải tự móc tiền trả 50 vạn tệ!',
+                reaction: { zh: '董、董事长？！这家五星酒店竟然是你的？！', pinyin: 'Dǒng, Dǒngshìzhǎng?! Zhè jiā wǔxīng jiǔdiàn jìngrán shì nǐ de?!', vi: 'Chủ... Chủ tịch?! Khách sạn 5 sao này lại là của cậu sao?!' }
+              },
+              {
+                zh: '这顿饭我请了，刷这张黑卡吧。',
+                pinyin: 'Zhè dùn fàn wǒ qǐng le, shuā zhè zhāng hēikǎ ba.',
+                vi: 'Bữa này tôi mời, quẹt chiếc thẻ đen này đi.',
+                tier: 'mid', xp: 85,
+                comment: 'Rút thẻ đen rất ngầu, nhưng để hắn tự trả phần rượu hắn cố tình gọi mới gọi là vả mặt tới bến!',
+                reaction: { zh: '黑、黑卡？！你到底是什么人？！', pinyin: 'Hēi, hēikǎ?! Nǐ dàodǐ shì shénme rén?!', vi: 'Thẻ... thẻ đen?! Rốt cuộc cậu là ai?!' }
+              },
+              {
+                zh: '大家AA制平摊吧，这样公平。',
+                pinyin: 'Dàjiā AA zhì píngtān ba, zhèyàng gōngpíng.',
+                vi: 'Mọi người chia đều AA đi, như vậy mới công bằng.',
+                tier: 'weak', xp: 20,
+                comment: 'Chia AA lúc này thì mất hết cao trào vả mặt rồi!',
+                reaction: { zh: '哼，果然是个穷光蛋！', pinyin: 'Hēng, guǒrán shì gè qióngguāngdàn!', vi: 'Hừ, quả nhiên là đồ nghèo kiết xác!' }
+              }
+            ],
+            breakdown: {
+              bestIdx: 0,
+              vocab: [
+                { zh: '名下', pinyin: 'míngxià', hv: 'Danh hạ', vi: 'Đứng tên sở hữu' },
+                { zh: '免单', pinyin: 'miǎndān', hv: 'Miễn đơn', vi: 'Miễn phí hóa đơn' },
+                { zh: '刷不起', pinyin: 'shuā bu qǐ', hv: 'Xoát bất khởi', vi: 'Không quẹt thẻ nổi' }
+              ],
+              note: '"名下" (đứng tên sở hữu) và "买单" (thanh toán) là hai từ cực thông dụng trong tiếng Trung hiện đại.'
+            }
+          }
+        ]
+      },
+      rebirth: {
+        id: 'rebirth-s2',
+        title: 'Kịch bản 2: Trùng Sinh Đêm Đính Hôn — Hủy Hôn Chấn Động',
+        summary: 'Sống lại đúng đêm đính hôn, bạn lật mặt nhà thông gia tham lam ngay trước 500 quan khách.',
+        stages: [
+          {
+            id: 'rebirth2-1',
+            location: 'Hội trường đính hôn · Trước giờ trao nhẫn',
+            title: 'Màn 1: Nhà trai ép ký thỏa thuận giao toàn bộ cổ phần hồi môn',
+            narration: 'Kiếp trước bạn dại dột ký tên rồi bị đá ra đường. Nay sống lại ngay phòng chờ, mẹ chồng tương lai lại hống hách chìa tờ giấy ra.',
+            opponent: {
+              name: 'Bà Lý (Mẹ chồng tương lai)',
+              role: 'Tham lam hống hách',
+              avatar: '💅',
+              zh: '想进我李家门，先把你名下的股份全转给我儿子！',
+              pinyin: 'Xiǎng jìn wǒ Lǐjiā mén, xiān bǎ nǐ míngxià de gǔfèn quán zhuǎn gěi wǒ érzi!',
+              vi: 'Muốn bước vào cửa nhà họ Lý ta, trước hết chuyển toàn bộ cổ phần đứng tên cô sang cho con trai ta!'
+            },
+            choices: [
+              {
+                zh: '你们李家算什么东西，也配肖想我的家产？',
+                pinyin: 'Nǐmen Lǐjiā suàn shénme dōngxi, yě pèi xiàoxiǎng wǒ de jiāchǎn?',
+                vi: 'Nhà họ Lý các người là cái thá gì mà cũng xứng mơ tưởng gia sản của tôi?',
+                tier: 'crit', xp: 150,
+                comment: 'ĐANH THÉP LẠNH LÙNG! Từ "肖想" (mơ tưởng hão huyền) vả thẳng mặt bà thông gia tham lam!',
+                reaction: { zh: '反了天了！这婚你到底结不结？！', pinyin: 'Fǎnle tiān le! Zhè hūn nǐ dàodǐ jié bu jié?!', vi: 'Loạn rồi! Cuộc hôn nhân này rốt cuộc cô có cưới không?!' }
+              },
+              {
+                zh: '阿姨，婚前财产应该各自保管。',
+                pinyin: 'Āyí, hūnqián cáichǎn yīnggāi gèzì bǎoguǎn.',
+                vi: 'Bác ơi, tài sản trước hôn nhân nên tự giữ riêng ạ.',
+                tier: 'mid', xp: 65,
+                comment: 'Hợp tình hợp lý nhưng chưa đủ độ gắt của màn trùng sinh!',
+                reaction: { zh: '不签字今天这礼就别行了！', pinyin: 'Bù qiānzì jīntiān zhè lǐ jiù bié xíng le!', vi: 'Không ký tên thì hôm nay khỏi làm lễ luôn!' }
+              },
+              {
+                zh: '我再和未婚夫商量一下吧。',
+                pinyin: 'Wǒ zài hé wèihūnfū shāngliáng yíxià ba.',
+                vi: 'Để cháu bàn lại với chồng sắp cưới một chút.',
+                tier: 'weak', xp: 15,
+                comment: 'Chồng sắp cưới chính là kẻ thông đồng với bà ta đấy!',
+                reaction: { zh: '他早就同意了，快签！', pinyin: 'Tā zǎojiù tóngyì le, kuài qiān!', vi: 'Nó sớm đã đồng ý rồi, mau ký!' }
+              }
+            ],
+            breakdown: {
+              bestIdx: 0,
+              vocab: [
+                { zh: '肖想', pinyin: 'xiàoxiǎng', hv: 'Tiếu tưởng', vi: 'Mơ tưởng hão huyền, thèm thuồng thứ không xứng' },
+                { zh: '家产', pinyin: 'jiāchǎn', hv: 'Gia sản', vi: 'Gia sản, tài sản gia đình' },
+                { zh: '反了天了', pinyin: 'fǎnle tiān le', hv: 'Phản liễu thiên liễu', vi: 'Loạn tới trời rồi / Quá quắt lắm rồi' }
+              ],
+              note: '"也配 + Động từ" (cũng xứng làm gì đó sao?) là vũ khí khẩu chiến cực mạnh trong phim trùng sinh.'
+            }
+          },
+          {
+            id: 'rebirth2-2',
+            location: 'Sân khấu chính · Trước 500 quan khách & báo giới',
+            title: 'Màn 2: Tung ghi âm âm mưu, hủy hôn trực tiếp trên sân khấu',
+            narration: 'Bạn bước thẳng lên sân khấu cầm micro, đúng lúc hắn định đổ lỗi bạn vô lễ.',
+            opponent: {
+              name: 'Lý Hiên (Chồng sắp cưới)',
+              role: 'Kẻ hai mặt giả nhân giả nghĩa',
+              avatar: '🎭',
+              zh: '别闹了！大家都在看着呢，别让我下不来台！',
+              pinyin: 'Bié nào le! Dàjiā dōu zài kànzhe ne, bié ràng wǒ xià bu lái tái!',
+              vi: 'Đừng làm loạn nữa! Mọi người đang nhìn kìa, đừng làm anh mất mặt!'
+            },
+            choices: [
+              {
+                zh: '我宣布退婚！大屏幕上的录音，就当送给李家的贺礼吧！',
+                pinyin: 'Wǒ xuānbù tuìhūn! Dà píngmù shàng de lùyīn, jiù dāng sònggěi Lǐjiā de hèlǐ ba!',
+                vi: 'Tôi tuyên bố hủy hôn! Đoạn ghi âm trên màn hình lớn coi như quà mừng tặng nhà họ Lý đi!',
+                tier: 'crit', xp: 185,
+                comment: 'ĐẠI KẾT CỤC HỦY HÔN SIÊU ĐÃ! Màn hình LED bật sáng toàn bộ âm mưu, 500 quan khách xôn xao, nhà họ Lý thân bại danh liệt ngay trên sân khấu!',
+                reaction: { zh: '快关掉！快把大屏幕关掉！！', pinyin: 'Kuài guāndiào! Kuài bǎ dà píngmù guāndiào!!', vi: 'Mau tắt đi! Mau tắt màn hình lớn đi!!' }
+              },
+              {
+                zh: '这婚我不结了，我们分手吧。',
+                pinyin: 'Zhè hūn wǒ bù jié le, wǒmen fēnshǒu ba.',
+                vi: 'Đám cưới này tôi không cưới nữa, chia tay đi.',
+                tier: 'mid', xp: 80,
+                comment: 'Dứt khoát nhưng thiếu cú chốt màn hình LED bóc phốt trước 500 khách!',
+                reaction: { zh: '你疯了！离开我谁还会要你？！', pinyin: 'Nǐ fēng le! Líkāi wǒ shéi hái huì yào nǐ?!', vi: 'Cô điên rồi! Rời khỏi tôi còn ai thèm lấy cô?!' }
+              },
+              {
+                zh: '那我们先暂停仪式私下谈谈。',
+                pinyin: 'Nà wǒmen xiān zàntíng yíshì sīxià tántan.',
+                vi: 'Vậy chúng ta tạm dừng buổi lễ nói chuyện riêng trước.',
+                tier: 'weak', xp: 15,
+                comment: 'Nói chuyện riêng là bỏ lỡ thời khắc vàng để vả mặt công khai!',
+                reaction: { zh: '早这样听话不就好了！', pinyin: 'Zǎo zhèyàng tīnghuà bú jiù hǎo le!', vi: 'Sớm biết nghe lời thế chẳng phải tốt rồi sao!' }
+              }
+            ],
+            breakdown: {
+              bestIdx: 0,
+              vocab: [
+                { zh: '退婚', pinyin: 'tuìhūn', hv: 'Thoái hôn', vi: 'Hủy hôn, từ hôn' },
+                { zh: '录音', pinyin: 'lùyīn', hv: 'Lục âm', vi: 'Bản ghi âm' },
+                { zh: '下不来台', pinyin: 'xià bu lái tái', hv: 'Hạ bất lai đài', vi: 'Mất mặt, không biết giấu mặt vào đâu' }
+              ],
+              note: '"就当 + Động từ" (coi như là...) dùng mỉa mai cực sắc: "就当送给你的贺礼吧" (coi như quà mừng tặng anh đi).'
+            }
+          }
+        ]
+      },
+      xianxia: {
+        id: 'xianxia-s2',
+        title: 'Kịch bản 2: Đại Hội Tông Môn — Nhất Kiếm Chấn Kinh Tứ Phương',
+        summary: 'Đệ tử ngoại môn bị khinh miệt bước lên Lôi Đài, một kiếm đánh bại thiên tài nội môn và vả mặt trưởng lão thiên vị.',
+        stages: [
+          {
+            id: 'xianxia2-1',
+            location: 'Lôi Đài Tông Môn · Vòng chung kết',
+            title: 'Màn 1: Thiên tài nội môn khinh thường xuất thân ngoại môn của bạn',
+            narration: 'Tất cả đệ tử đều nghĩ bạn chỉ gặp may mới vào được chung kết. Đối thủ đứng trên đài cao ngạo chắp tay sau lưng.',
+            opponent: {
+              name: 'Lâm Kiếm Phong',
+              role: 'Đệ tử chân truyền ngạo mạn',
+              avatar: '⚔️',
+              zh: '外门弟子也敢登台？我让你三招，免得说我欺负弱小！',
+              pinyin: 'Wàimén dìzǐ yě gǎn dēngtái? Wǒ ràng nǐ sān zhāo, miǎnde shuō wǒ qīfu ruòxiǎo!',
+              vi: 'Đệ tử ngoại môn mà cũng dám lên đài? Ta nhường ngươi ba chiêu, kẻo thiên hạ nói ta ức hiếp kẻ yếu!'
+            },
+            choices: [
+              {
+                zh: '不必三招，胜你，一剑足矣。',
+                pinyin: 'Búbì sān zhāo, shèng nǐ, yíjiàn zúyǐ.',
+                vi: 'Không cần ba chiêu, thắng ngươi, một kiếm là quá đủ.',
+                tier: 'crit', xp: 155,
+                comment: 'KHÍ CHẤT KIẾM TIÊN ĐỈNH CAO! Tám chữ ngắn gọn "胜你，一剑足矣" khiến cả quảng trường nổ tung tiếng hò reo!',
+                reaction: { zh: '狂妄！接我惊雷剑法！', pinyin: 'Kuángwàng! Jiē wǒ Jīngléi jiànfǎ!', vi: 'Cuồng vọng! Tiếp chiêu Kinh Lôi Kiếm Pháp của ta!' }
+              },
+              {
+                zh: '请师兄手下留情。',
+                pinyin: 'Qǐng shīxiōng shǒuxià liúqíng.',
+                vi: 'Xin sư huynh hạ thủ lưu tình.',
+                tier: 'weak', xp: 15,
+                comment: 'Chưa đánh đã xin nhường là mất hết uy phong!',
+                reaction: { zh: '放心，我只废你一条手臂！', pinyin: 'Fàngxīn, wǒ zhǐ fèi nǐ yì tiáo shǒubì!', vi: 'Yên tâm, ta chỉ phế một cánh tay của ngươi thôi!' }
+              },
+              {
+                zh: '胜负未分，师兄莫要轻敌。',
+                pinyin: 'Shèngfù wèifēn, shīxiōng mòyào qīngdí.',
+                vi: 'Thắng bại chưa phân, sư huynh chớ nên khinh địch.',
+                tier: 'mid', xp: 75,
+                comment: 'Đúng chuẩn lễ nghi tu chân nhưng chưa đủ áp đảo!',
+                reaction: { zh: '对付你，何须全力？', pinyin: 'Duìfu nǐ, héxū quánlì?', vi: 'Đối phó với ngươi cần gì dốc toàn lực?' }
+              }
+            ],
+            breakdown: {
+              bestIdx: 0,
+              vocab: [
+                { zh: '足矣', pinyin: 'zúyǐ', hv: 'Túc hĩ', vi: 'Đủ rồi / Thế là quá đủ (văn ngôn cực ngầu)' },
+                { zh: '外门弟子', pinyin: 'wàimén dìzǐ', hv: 'Ngoại môn đệ tử', vi: 'Đệ tử ngoại môn' },
+                { zh: '狂妄', pinyin: 'kuángwàng', hv: 'Cuồng vọng', vi: 'Cuồng ngạo, ngông cuồng' }
+              ],
+              note: '"足矣" (zúyǐ) đặt cuối câu mang khí chất đại cao thủ cổ trang cực kỳ sắc gọn.'
+            }
+          },
+          {
+            id: 'xianxia2-2',
+            location: 'Lôi Đài Tông Môn · Sau một kiếm chém vỡ đài đá',
+            title: 'Màn 2: Trưởng lão thiên vị nhảy lên đòi hủy kết quả',
+            narration: 'Bạn chỉ xuất đúng một kiếm đã đánh bay Lâm Kiếm Phong khỏi Lôi Đài. Sư phụ của hắn tức giận nhảy lên định ra tay ép bạn nhận thua.',
+            opponent: {
+              name: 'Nhị Trưởng Lão',
+              role: 'Kẻ thiên vị bất chấp luật lệ',
+              avatar: '🧙‍♂️',
+              zh: '你定是用了邪术！老夫今日便代宗门清理门户！',
+              pinyin: 'Nǐ dìng shì yòngle xiéshù! Lǎofū jīnrì biàn dài zōngmén qīnglǐ ménhù!',
+              vi: 'Ngươi chắc chắn đã dùng tà thuật! Hôm nay lão phu thay tông môn thanh lý môn hộ!'
+            },
+            choices: [
+              {
+                zh: '技不如人便污蔑邪术？来！今日便请全宗见证，谁才是真正的道心蒙尘！',
+                pinyin: 'Jì bùrú rén biàn wūmiè xiéshù? Lái! Jīnrì biàn qǐng quánzōng jiànzhèng, shéi cái shì zhēnzhèng de dàoxīn méngchén!',
+                vi: 'Kém tài không bằng người liền vu khống tà thuật sao? Tới đi! Hôm nay mời toàn tông chứng kiến, ai mới là kẻ đạo tâm vấy bẩn!',
+                tier: 'crit', xp: 190,
+                comment: 'ĐẠI KẾT CỤC TÔNG MÔN CHẤN ĐỘNG! Kiếm quang phá tan uy áp của Nhị Trưởng Lão, Tông Chủ đích thân xuất quan phong bạn làm Thánh Tử Đệ Nhất!',
+                reaction: { zh: '宗、宗主出关了？！弟子知罪！', pinyin: 'Zōng, Zōngzhǔ chūguān le?! Dìzǐ zhīzuì!', vi: 'Tông... Tông Chủ xuất quan rồi?! Đệ tử biết tội!' }
+              },
+              {
+                zh: '我用的是本门正统剑法，请宗主明察。',
+                pinyin: 'Wǒ yòng de shì běnmén zhèngtǒng jiànfǎ, qǐng Zōngzhǔ míngchá.',
+                vi: 'Đệ tử dùng kiếm pháp chính tông của bổn môn, xin Tông Chủ minh xét.',
+                tier: 'mid', xp: 80,
+                comment: 'Hợp lý nhưng chưa có khí phách nghịch thiên đối chất trực diện!',
+                reaction: { zh: '宗主闭关未出，这里我说了算！', pinyin: 'Zōngzhǔ bìguān wèichū, zhèlǐ wǒ shuō le suàn!', vi: 'Tông Chủ đang bế quan, ở đây ta mới là người quyết!' }
+              },
+              {
+                zh: '那这场比试算我认输好了。',
+                pinyin: 'Nà zhè chǎng bǐshì suàn wǒ rènshū hǎo le.',
+                vi: 'Vậy trận tỷ thí này coi như ta nhận thua đi.',
+                tier: 'weak', xp: 15,
+                comment: 'Thắng đường đường chính chính mà chịu nhận thua là phụ lòng người hâm mộ tu tiên rồi!',
+                reaction: { zh: '哼，早该如此！', pinyin: 'Hēng, zǎo gāi rúcǐ!', vi: 'Hừ, sớm nên như vậy!' }
+              }
+            ],
+            breakdown: {
+              bestIdx: 0,
+              vocab: [
+                { zh: '技不如人', pinyin: 'jì bùrú rén', hv: 'Kỹ bất như nhân', vi: 'Tài nghệ kém hơn người ta' },
+                { zh: '清理门户', pinyin: 'qīnglǐ ménhù', hv: 'Thanh lý môn hộ', vi: 'Dọn dẹp kẻ phản đồ trong môn phái' },
+                { zh: '见证', pinyin: 'jiànzhèng', hv: 'Kiến chứng', vi: 'Chứng kiến' }
+              ],
+              note: '"技不如人" (tài nghệ không bằng người) là câu vả mặt cực thâm khi đối thủ thua cuộc nhưng lại giở trò đổ lỗi.'
+            }
+          }
+        ]
+      }
+    };
+
     const BUILDER_PUZZLES = [
       {
         theme: 'Tổng Tài',
@@ -2332,7 +2930,7 @@
         mode_shadow_desc: 'Nghe giọng chuẩn theo tốc độ 0.65x–1.0x và đọc nhại kiểm tra thanh điệu.',
         mode_music_title: 'Ca Nhạc & Luyện Hát OST',
         mode_music_desc: 'Hát theo 5 bản nhạc chủ đề Tổng Tài, Cung Đấu, Vả Mặt, Trùng Sinh & Tu Tiên kèm nhạc nền cổ phong/hiện đại và lời Karaoke chạy từng câu.',
-        badge_drama: '20 màn · 5 kịch bản',
+        badge_drama: '5 thể loại · 10 kịch bản',
         badge_builder: '12 câu',
         badge_shadow: 'Phân vai',
         badge_music: '5 OST · Karaoke',
@@ -2365,7 +2963,7 @@
         mode_shadow_desc: 'Listen at 0.65x–1.0x speed and shadow dramatic Chinese lines to master tones.',
         mode_music_title: 'OST Music & Karaoke Studio',
         mode_music_desc: 'Sing along to 5 themed Chinese OST tracks (CEO, Palace, Comeback, Rebirth & Xianxia) with synthesized backing music and synced karaoke lyrics.',
-        badge_drama: '20 stages · 5 arcs',
+        badge_drama: '5 genres · 10 stories',
         badge_builder: '12 drills',
         badge_shadow: 'Role-play',
         badge_music: '5 OSTs · Karaoke',
@@ -2398,7 +2996,7 @@
         mode_shadow_desc: '0.65倍〜1.0倍速で中国語の名セリフを聴き、声調を真似して練習。',
         mode_music_title: 'ドラマOST・カラオケ練習',
         mode_music_desc: '総裁・宮廷・逆転・転生・仙侠の5つのテーマ曲を伴奏と同期歌詞で歌って中国語を習得！',
-        badge_drama: '20話 · 5脚本',
+        badge_drama: '5ジャンル · 10脚本',
         badge_builder: '12問',
         badge_shadow: '配役音声',
         badge_music: '5曲 · カラオケ',
@@ -2431,7 +3029,7 @@
         mode_shadow_desc: '0.65배~1.0배속으로 중국어 명대사를 듣고 성조를 따라 말하며 연습하세요.',
         mode_music_title: 'OST 음악 & 노래방 연습',
         mode_music_desc: '재벌 총재, 궁중 암투, 사이다 반격, 회귀 복수, 선협 수선 5곡의 테마곡을 반주와 가사로 따라 부르세요.',
-        badge_drama: '20스테이지 · 5장르',
+        badge_drama: '5장르 · 10시나리오',
         badge_builder: '12문제',
         badge_shadow: '배역 음성',
         badge_music: '5곡 · 노래방',
@@ -2471,7 +3069,9 @@
     let state = {
       activeTab: 'home',
       activeArcId: 'ceo',
+      activeStoryIdx: 0,
       activeStageIdx: 0,
+      dramaSubView: 'genres', // 'genres' | 'play' 
       showPinyin: true,
       showChoiceVi: true,
       soundEnabled: true,
@@ -2679,7 +3279,17 @@
       'xianxia-1': 'villain_female',
       'xianxia-2': 'villain_elder',
       'xianxia-3': 'villain_male',
-      'xianxia-4': 'villain_elder'
+      'xianxia-4': 'villain_elder',
+      'ceo2-1': 'villain_male',
+      'ceo2-2': 'villain_elder',
+      'palace2-1': 'villain_palace',
+      'palace2-2': 'villain_palace',
+      'slap2-1': 'villain_male',
+      'slap2-2': 'villain_male',
+      'rebirth2-1': 'villain_auntie',
+      'rebirth2-2': 'villain_male',
+      'xianxia2-1': 'villain_male',
+      'xianxia2-2': 'villain_elder'
     };
 
     let cachedZhVoices = [];
@@ -2696,43 +3306,42 @@
     const MALE_VOICE_RE = /kangkang|yunxi|yunyang|yunjian|yunze|yunhao|yunfeng|yunye|yunxia|zhiwei|wanlung|li-mu|limu|yu-shu|yushu|eddy|reed|rocko|grandpa|male|男|boy|man/i;
     const FEMALE_VOICE_RE = /ting-ting|tingting|xiaoxiao|yaoyao|huihui|xiaoyi|mei-jia|meijia|sinji|shelley|sandy|flo|grandma|female|女|girl|woman/i;
 
+    function normVoiceName(name) {
+      return String(name || '').toLowerCase().replace(/[（()）\s_-]+/g, '');
+    }
+
     function selectZhVoice(gender) {
       refreshZhVoices();
       if (!cachedZhVoices.length) return { voice: null, isTrueMale: false };
 
-      // Respect explicit user choice from Voice Modal first (default: Google 國語（臺灣）)
-      if (gender === 'male' && state.maleVoiceName) {
-        const picked = cachedZhVoices.find(v => v.name === state.maleVoiceName)
-                    || (/國語|臺灣|台灣/i.test(state.maleVoiceName) ? cachedZhVoices.find(v => /google/i.test(v.name) && /zh[-_]tw/i.test(v.lang)) : null);
-        if (picked) return { voice: picked, isTrueMale: MALE_VOICE_RE.test(picked.name) };
-      }
-      if (gender === 'female' && state.femaleVoiceName) {
-        const picked = cachedZhVoices.find(v => v.name === state.femaleVoiceName);
-        if (picked) return { voice: picked, isTrueMale: false };
+      if (gender === 'male') {
+        // 1. If user explicitly picked a voice in modal (or default Google 國語（臺灣）), match flexibly
+        if (state.maleVoiceName) {
+          const targetNorm = normVoiceName(state.maleVoiceName);
+          const picked = cachedZhVoices.find(v => v.name === state.maleVoiceName || normVoiceName(v.name) === targetNorm)
+                      || (/國語|臺灣|台灣|tw/i.test(state.maleVoiceName) ? cachedZhVoices.find(v => /zh[-_]tw/i.test(v.lang) && /google|國語|台灣|臺灣/i.test(v.name)) : null);
+          if (picked) return { voice: picked, isTrueMale: MALE_VOICE_RE.test(picked.name) };
+        }
+        // 2. Look for genuine male voice across zh-CN / zh-TW / zh-HK
+        const maleVoice = cachedZhVoices.find(v => MALE_VOICE_RE.test(v.name));
+        if (maleVoice) return { voice: maleVoice, isTrueMale: true };
+        // 3. Fallback: Google zh-TW voice (which supports low pitch 0.40 cleanly on Chrome)
+        const googleTw = cachedZhVoices.find(v => /zh[-_]tw/i.test(v.lang));
+        if (googleTw) return { voice: googleTw, isTrueMale: false };
+        // 4. Fallback: localService Chinese voice (supports low pitch)
+        const localVoice = cachedZhVoices.find(v => v.localService);
+        return { voice: localVoice || cachedZhVoices[0], isTrueMale: false };
       }
 
       const cnVoices = cachedZhVoices.filter(v => /zh[-_]cn|cmn|mandarin/i.test(v.lang) || /普通话|china/i.test(v.name));
       const pool = cnVoices.length ? cnVoices : cachedZhVoices;
 
-      if (gender === 'male') {
-        // 0. Preferred default: Google 國語（臺灣） (zh-TW)
-        const googleTw = cachedZhVoices.find(v => /google/i.test(v.name) && /zh[-_]tw/i.test(v.lang));
-        if (googleTw) return { voice: googleTw, isTrueMale: false };
-        // 1. Look for true male voice in zh-CN first, then across all zh* locales (e.g. zh-TW Eddy/Reed/Zhiwei)
-        const maleCn = pool.find(v => MALE_VOICE_RE.test(v.name));
-        if (maleCn) return { voice: maleCn, isTrueMale: true };
-        const maleAnyZh = cachedZhVoices.find(v => MALE_VOICE_RE.test(v.name));
-        if (maleAnyZh) return { voice: maleAnyZh, isTrueMale: true };
-        // 2. Crucial: Google remote voice ignores pitch, so prefer a localService voice when simulating deep male voice!
-        const localVoice = pool.find(v => v.localService) || cachedZhVoices.find(v => v.localService);
-        if (localVoice) return { voice: localVoice, isTrueMale: false };
-        return { voice: pool[0], isTrueMale: false };
+      if (gender === 'female' && state.femaleVoiceName) {
+        const picked = cachedZhVoices.find(v => v.name === state.femaleVoiceName);
+        if (picked) return { voice: picked, isTrueMale: false };
       }
-      if (gender === 'female') {
-        const fem = pool.find(v => FEMALE_VOICE_RE.test(v.name)) || pool.find(v => !MALE_VOICE_RE.test(v.name));
-        return { voice: fem || pool[0], isTrueMale: false };
-      }
-      return { voice: pool[0], isTrueMale: false };
+      const fem = pool.find(v => FEMALE_VOICE_RE.test(v.name)) || pool.find(v => !MALE_VOICE_RE.test(v.name));
+      return { voice: fem || pool[0], isTrueMale: false };
     }
 
     function getStageOpponentProfile(stageId) {
@@ -2740,11 +3349,14 @@
     }
 
     function getStageHeroProfile(arcId, tier) {
-      if (tier === 'weak') return 'hero_weak';
-      if (tier === 'mid') return 'hero_mid';
-      if (arcId === 'ceo' || arcId === 'rebirth' || arcId === 'xianxia') return 'ceo_hero';
-      if (arcId === 'palace') return 'palace_hero';
-      return 'slap_hero';
+      // Keep protagonist voice gender strictly consistent with the arc!
+      if (arcId === 'palace') {
+        if (tier === 'weak') return 'hero_weak';
+        return 'palace_hero';
+      }
+      // CEO, Slap-back, Rebirth, Xianxia -> Always DEEP MALE voice
+      if (tier === 'weak') return 'slap_hero';
+      return 'ceo_hero';
     }
 
     function getReactionProfile(stageId, tier) {
@@ -2777,12 +3389,11 @@
           if (chosenVoice.lang) utter.lang = chosenVoice.lang;
           if (profile.gender === 'male') {
             if (isTrueMale) {
-              // True male voice: use natural pitch scaled subtly by character emotion
-              utter.pitch = Math.min(1.3, Math.max(0.7, profile.pitch + 0.16));
+              utter.pitch = Math.min(1.05, Math.max(0.72, profile.pitch));
             } else {
-              // Simulated male voice on female-only devices: apply deep malePitchBase from settings
-              const emotionDelta = profile.pitch - 0.85;
-              utter.pitch = Math.min(0.95, Math.max(0.35, state.malePitchBase + emotionDelta * 0.5));
+              // Strictly stay in deep masculine range anchored to user's malePitchBase (default 0.40)
+              const delta = profile.pitch > 1.0 ? 0.06 : (profile.pitch < 0.78 ? -0.04 : 0);
+              utter.pitch = Math.min(0.52, Math.max(0.32, state.malePitchBase + delta));
             }
           }
         }
@@ -2842,7 +3453,7 @@
     }
 
     function renderHomeMenu() {
-      const totalStages = ARCS.reduce((sum, a) => sum + a.stages.length, 0);
+      const totalStages = getAllStagesFlat().length;
       const critStages = Object.values(state.completedStages).filter(v => v === 'crit').length;
 
       document.getElementById('home-rank-title').textContent = getRank(state.xp);
@@ -2893,6 +3504,10 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
       applyI18n();
       if (tabId === 'home') renderHomeMenu();
+      if (tabId === 'drama') {
+        renderArcSelector();
+        setDramaSubView('genres');
+      }
       if (tabId === 'builder') renderBuilder();
       if (tabId === 'vocab') renderVocab();
       if (tabId === 'shadow') renderShadow();
@@ -2905,30 +3520,65 @@
     function getCurrentArc() {
       return ARCS.find(a => a.id === state.activeArcId) || ARCS[0];
     }
+    function getGenreStories(arcId) {
+      const arc = ARCS.find(a => a.id === arcId) || ARCS[0];
+      const story1 = {
+        id: `${arc.id}-s1`,
+        title: `Kịch bản 1: ${arc.name} — Hành Trình Nghịch Tập`,
+        summary: arc.tagline,
+        stages: arc.stages
+      };
+      const extra = EXTRA_STORIES[arc.id];
+      return extra ? [story1, extra] : [story1];
+    }
+    function getCurrentStory() {
+      const stories = getGenreStories(state.activeArcId);
+      return stories[state.activeStoryIdx] || stories[0];
+    }
     function getCurrentStage() {
-      const arc = getCurrentArc();
-      return arc.stages[state.activeStageIdx] || arc.stages[0];
+      const story = getCurrentStory();
+      return story.stages[state.activeStageIdx] || story.stages[0];
+    }
+    function getAllStagesFlat() {
+      const all = [];
+      ARCS.forEach(arc => {
+        getGenreStories(arc.id).forEach(st => all.push(...st.stages));
+      });
+      return all;
+    }
+
+    function setDramaSubView(view) {
+      state.dramaSubView = view;
+      document.getElementById('drama-genre-hub').classList.toggle('hidden', view !== 'genres');
+      document.getElementById('drama-play-view').classList.toggle('hidden', view !== 'play');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function renderArcSelector() {
       const container = document.getElementById('arc-selector');
       container.innerHTML = ARCS.map(arc => {
-        const cleared = arc.stages.filter(s => state.completedStages[s.id] === 'crit').length;
-        const isSelected = arc.id === state.activeArcId;
+        const stories = getGenreStories(arc.id);
+        const allStages = stories.flatMap(st => st.stages);
+        const cleared = allStages.filter(s => state.completedStages[s.id] === 'crit').length;
+        const loc = (I18N[state.lang] && I18N[state.lang].arcNames && I18N[state.lang].arcNames[arc.id]) || [arc.name, arc.tagline];
         return `
-          <button type="button" data-arc="${arc.id}" class="arc-card group relative rounded-2xl overflow-hidden text-left transition-all cursor-pointer border ${isSelected ? 'border-gold-400 ring-2 ring-gold-400/30 shadow-xl shadow-gold-500/10' : 'border-gold-500/20 hover:border-gold-400/50 opacity-85 hover:opacity-100'}">
-            <div class="relative h-28 sm:h-32 w-full overflow-hidden">
-              <img src="${arc.image}" alt="${arc.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <button type="button" data-arc="${arc.id}" class="arc-card group relative rounded-2xl overflow-hidden text-left transition-all cursor-pointer border border-gold-500/25 hover:border-gold-400 shadow-xl hover:-translate-y-0.5">
+            <div class="relative h-44 sm:h-48 w-full overflow-hidden">
+              <img src="${arc.image}" alt="${loc[0]}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/60 to-transparent"></div>
-              <div class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-obsidian/80 border border-gold-400/40 text-gold-300">
-                ${cleared}/${arc.stages.length} Chí mạng
+              <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-obsidian/80 border border-gold-400/40 text-gold-300 backdrop-blur-sm">
+                ${stories.length} kịch bản · ${cleared}/${allStages.length} ${t('crit_label')}
               </div>
-              <div class="absolute bottom-2.5 left-3 right-3">
+              <div class="absolute bottom-3 left-3.5 right-3.5 space-y-1">
                 <div class="flex items-baseline gap-2">
-                  <span class="font-extrabold text-sm sm:text-base text-white">${arc.name}</span>
+                  <span class="font-extrabold text-base sm:text-lg text-white group-hover:text-gold-300 transition-colors">${loc[0]}</span>
                   <span class="font-serifsc text-xs text-gold-300/90">${arc.zhName}</span>
                 </div>
-                <p class="text-[11px] text-amber-100/75 line-clamp-1 mt-0.5">${arc.tagline}</p>
+                <p class="text-xs text-amber-100/80 line-clamp-2">${loc[1]}</p>
+                <div class="pt-1 flex items-center gap-1 text-xs font-bold text-gold-400">
+                  <span>Mở sảnh chơi</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                </div>
               </div>
             </div>
           </button>
@@ -2938,9 +3588,44 @@
       container.querySelectorAll('.arc-card').forEach(btn => {
         btn.addEventListener('click', () => {
           state.activeArcId = btn.dataset.arc;
+          state.activeStoryIdx = 0;
           state.activeStageIdx = 0;
           playSfx('click');
-          renderArcSelector();
+          setDramaSubView('play');
+          renderStorySelector();
+          renderDramaStage();
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderStorySelector() {
+      const arc = getCurrentArc();
+      const stories = getGenreStories(arc.id);
+      const loc = (I18N[state.lang] && I18N[state.lang].arcNames && I18N[state.lang].arcNames[arc.id]) || [arc.name, arc.tagline];
+      document.getElementById('genre-view-title').textContent = `${loc[0]} · ${arc.zhName}`;
+
+      const storyBox = document.getElementById('story-selector');
+      storyBox.innerHTML = stories.map((st, idx) => {
+        const active = idx === state.activeStoryIdx;
+        const cleared = st.stages.filter(x => state.completedStages[x.id] === 'crit').length;
+        return `
+          <button type="button" data-story-idx="${idx}" class="story-pick-btn text-left p-3 rounded-xl border transition-all cursor-pointer ${active ? 'bg-gradient-to-r from-gold-500/20 to-crimson-600/20 border-gold-400 shadow-md' : 'bg-obsidian/65 border-gold-500/20 hover:border-gold-400/50'}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-xs sm:text-sm ${active ? 'text-gold-300' : 'text-white'} line-clamp-1">${st.title}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${cleared === st.stages.length ? 'bg-emerald-500/25 text-emerald-300' : 'bg-velvet text-amber-200/75'}">${cleared}/${st.stages.length} màn</span>
+            </div>
+            <p class="text-[11px] text-amber-100/65 line-clamp-1 mt-0.5">${st.summary}</p>
+          </button>
+        `;
+      }).join('');
+
+      storyBox.querySelectorAll('.story-pick-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeStoryIdx = Number(btn.dataset.storyIdx);
+          state.activeStageIdx = 0;
+          playSfx('click');
+          renderStorySelector();
           renderDramaStage();
         });
       });
@@ -2956,9 +3641,10 @@
       document.getElementById('stage-title').textContent = stage.title;
       document.getElementById('stage-narration').textContent = stage.narration;
 
-      // Stage progress dots (clickable to jump between stages)
+      const story = getCurrentStory();
+      // Stage progress dots (clickable to jump between stages, last stage marked as Finale!)
       const dotsEl = document.getElementById('stage-progress-dots');
-      dotsEl.innerHTML = arc.stages.map((s, idx) => {
+      dotsEl.innerHTML = story.stages.map((s, idx) => {
         const res = state.completedStages[s.id];
         const active = idx === state.activeStageIdx;
         let cls = 'bg-obsidian/70 border-gold-500/30 text-amber-200/70';
@@ -3097,10 +3783,10 @@
         state.xp += Math.round(choice.xp * 0.25);
       }
 
-      // Check if entire arc just completed with all crits
-      const allCrit = arc.stages.every(s => state.completedStages[s.id] === 'crit');
-      if (allCrit && choice.tier === 'crit' && typeof confetti === 'function') {
-        confetti({ particleCount: 70, spread: 65, origin: { y: 0.65 }, colors: ['#d4af37', '#dc2626', '#f5df98'] });
+      const story = getCurrentStory();
+      const isFinalStage = state.activeStageIdx >= story.stages.length - 1;
+      if (choice.tier === 'crit' && typeof confetti === 'function') {
+        confetti({ particleCount: isFinalStage ? 110 : 45, spread: isFinalStage ? 90 : 55, origin: { y: 0.65 }, colors: ['#d4af37', '#dc2626', '#f5df98', '#ffffff'] });
       }
 
       saveState();
@@ -3136,9 +3822,10 @@
         btn.addEventListener('click', () => speakZh(btn.dataset.speak, 0.85));
       });
 
-      // Next stage button text
-      const isLast = state.activeStageIdx >= arc.stages.length - 1;
-      document.getElementById('btn-next-stage-text').textContent = isLast ? 'Chuyển sang kịch bản tiếp theo' : `Qua Màn ${state.activeStageIdx + 2}`;
+      // Next stage button text (Final stage triggers Epic Climax Celebration!)
+      const isLast = state.activeStageIdx >= story.stages.length - 1;
+      document.getElementById('btn-next-stage-text').textContent = isLast ? '💥 Xem Đại Kết Cục Vả Mặt!' : `Tiếp tục Màn ${state.activeStageIdx + 2}`;
+      renderStorySelector();
 
       // Save button state
       const saveKey = `stage-${stage.id}`;
@@ -3756,19 +4443,82 @@
         renderDramaStage();
       });
 
-      document.getElementById('btn-next-stage').addEventListener('click', () => {
+      const finaleModal = document.getElementById('finale-modal');
+      function openFinaleCelebration() {
         const arc = getCurrentArc();
+        const story = getCurrentStory();
+        const finalStage = story.stages[story.stages.length - 1];
+        const killer = finalStage.choices[finalStage.breakdown.bestIdx];
+
+        document.getElementById('finale-story-title').textContent = story.title;
+        document.getElementById('finale-subtitle').textContent = `Bạn đã hoàn thành trọn vẹn kịch bản ${arc.name} bằng màn vả mặt cực gắt!`;
+        document.getElementById('finale-killer-zh').textContent = killer.zh;
+        document.getElementById('finale-killer-pinyin').textContent = killer.pinyin;
+        document.getElementById('finale-killer-vi').textContent = `"${killer.vi}"`;
+
+        state.xp += 200;
+        saveState();
+        updateHeader();
+        playSfx('slap');
+        speakAsCharacter(killer.zh, getStageHeroProfile(arc.id, 'crit'));
+
+        if (typeof confetti === 'function') {
+          confetti({ particleCount: 120, spread: 100, origin: { y: 0.55 }, colors: ['#d4af37', '#dc2626', '#f5df98', '#10b981'] });
+          setTimeout(() => confetti({ particleCount: 70, angle: 60, spread: 65, origin: { x: 0 } }), 250);
+          setTimeout(() => confetti({ particleCount: 70, angle: 120, spread: 65, origin: { x: 1 } }), 400);
+        }
+
+        finaleModal.classList.remove('hidden');
+        finaleModal.classList.add('flex');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      document.getElementById('btn-back-genres').addEventListener('click', () => {
         playSfx('click');
-        if (state.activeStageIdx < arc.stages.length - 1) {
-          state.activeStageIdx += 1;
+        renderArcSelector();
+        setDramaSubView('genres');
+      });
+
+      document.getElementById('btn-finale-speak').addEventListener('click', () => {
+        const arc = getCurrentArc();
+        const zh = document.getElementById('finale-killer-zh').textContent;
+        speakAsCharacter(zh, getStageHeroProfile(arc.id, 'crit'));
+      });
+
+      document.getElementById('btn-finale-next-story').addEventListener('click', () => {
+        finaleModal.classList.add('hidden');
+        finaleModal.classList.remove('flex');
+        const stories = getGenreStories(state.activeArcId);
+        if (state.activeStoryIdx < stories.length - 1) {
+          state.activeStoryIdx += 1;
         } else {
           const arcIndex = ARCS.findIndex(a => a.id === state.activeArcId);
           state.activeArcId = ARCS[(arcIndex + 1) % ARCS.length].id;
-          state.activeStageIdx = 0;
-          renderArcSelector();
+          state.activeStoryIdx = 0;
         }
+        state.activeStageIdx = 0;
+        renderStorySelector();
         renderDramaStage();
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('btn-finale-back-genres').addEventListener('click', () => {
+        finaleModal.classList.add('hidden');
+        finaleModal.classList.remove('flex');
+        renderArcSelector();
+        setDramaSubView('genres');
+      });
+
+      document.getElementById('btn-next-stage').addEventListener('click', () => {
+        const story = getCurrentStory();
+        playSfx('click');
+        if (state.activeStageIdx < story.stages.length - 1) {
+          state.activeStageIdx += 1;
+          renderDramaStage();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          openFinaleCelebration();
+        }
       });
 
       // Builder controls
