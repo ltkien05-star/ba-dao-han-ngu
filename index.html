@@ -3075,10 +3075,10 @@
       showPinyin: true,
       showChoiceVi: true,
       soundEnabled: true,
-      maleVoiceName: 'Google 國語（臺灣）',
+      maleVoiceName: 'Li-mu',
       femaleVoiceName: '',
       malePitchBase: 0.40,
-      voicePresetVersion: 3,
+      voicePresetVersion: 4,
       xp: 0,
       streak: 0,
       completedStages: {}, // { 'ceo-1': 'crit' | 'mid' | 'weak' }
@@ -3111,11 +3111,11 @@
           state.streak = Number(parsed.streak) || 0;
           state.showPinyin = parsed.showPinyin !== undefined ? Boolean(parsed.showPinyin) : true;
           state.soundEnabled = parsed.soundEnabled !== undefined ? Boolean(parsed.soundEnabled) : true;
-          if (parsed.voicePresetVersion >= 3) {
-            state.maleVoiceName = typeof parsed.maleVoiceName === 'string' ? parsed.maleVoiceName : 'Google 國語（臺灣）';
+          if (parsed.voicePresetVersion >= 4) {
+            state.maleVoiceName = typeof parsed.maleVoiceName === 'string' ? parsed.maleVoiceName : 'Li-mu';
             state.malePitchBase = typeof parsed.malePitchBase === 'number' ? parsed.malePitchBase : 0.40;
           } else {
-            state.maleVoiceName = 'Google 國語（臺灣）';
+            state.maleVoiceName = 'Li-mu';
             state.malePitchBase = 0.40;
           }
           state.femaleVoiceName = typeof parsed.femaleVoiceName === 'string' ? parsed.femaleVoiceName : '';
@@ -3139,7 +3139,7 @@
           maleVoiceName: state.maleVoiceName,
           femaleVoiceName: state.femaleVoiceName,
           malePitchBase: state.malePitchBase,
-          voicePresetVersion: 3,
+          voicePresetVersion: 4,
           lang: state.lang,
           completedStages: state.completedStages,
           savedVocab: state.savedVocab,
@@ -3293,6 +3293,11 @@
     };
 
     let cachedZhVoices = [];
+    function findPreferredLiMu(voices) {
+      return voices.find(v => /li[-_\s]?mu/i.test(v.name) && /enhanced|premium|nâng cao|cao cấp/i.test(v.name))
+          || voices.find(v => /li[-_\s]?mu/i.test(v.name));
+    }
+
     function findPreferredGoogleTw(voices) {
       return voices.find(v => /google/i.test(v.name) && /zh[-_]tw/i.test(v.lang))
           || voices.find(v => /國語|臺灣|台灣/i.test(v.name) && /zh[-_]tw/i.test(v.lang));
@@ -3302,10 +3307,14 @@
       if (!('speechSynthesis' in window)) return;
       const all = window.speechSynthesis.getVoices() || [];
       cachedZhVoices = all.filter(v => v.lang && v.lang.toLowerCase().startsWith('zh'));
-      // Automatically bind exact browser string for default Google 國語（臺灣） (zh-TW)
-      if (cachedZhVoices.length && (!state.maleVoiceName || /國語|臺灣|台灣/i.test(state.maleVoiceName))) {
-        const gTw = findPreferredGoogleTw(cachedZhVoices);
-        if (gTw) state.maleVoiceName = gTw.name;
+      if (cachedZhVoices.length && (!state.maleVoiceName || /li[-_\s]?mu/i.test(state.maleVoiceName))) {
+        const limu = findPreferredLiMu(cachedZhVoices);
+        if (limu) {
+          state.maleVoiceName = limu.name;
+        } else if (!state.maleVoiceName) {
+          const gTw = findPreferredGoogleTw(cachedZhVoices);
+          if (gTw) state.maleVoiceName = gTw.name;
+        }
       }
     }
     if ('speechSynthesis' in window) {
@@ -3314,7 +3323,7 @@
     }
 
     const MALE_VOICE_RE = /kangkang|yunxi|yunyang|yunjian|yunze|yunhao|yunfeng|yunye|yunxia|zhiwei|wanlung|li-mu|limu|yu-shu|yushu|eddy|reed|rocko|grandpa|male|男|boy|man/i;
-    const FEMALE_VOICE_RE = /ting-ting|tingting|xiaoxiao|yaoyao|huihui|xiaoyi|mei-jia|meijia|sinji|shelley|sandy|flo|grandma|female|女|girl|woman/i;
+    const FEMALE_VOICE_RE = /ting-ting|tingting|xiaoxiao|yaoyao|huihui|xiaoyi|mei-jia|meijia|lilian|yue|sinji|shelley|sandy|flo|grandma|female|女|girl|woman/i;
 
     function normVoiceName(name) {
       return String(name || '').toLowerCase().replace(/[（()）\s_-]+/g, '');
@@ -3325,14 +3334,17 @@
       if (!cachedZhVoices.length) return { voice: null, isTrueMale: false };
 
       if (gender === 'male') {
-        // 1. If user explicitly picked a voice in modal (or default Google 國語（臺灣）), match flexibly
+        // 1. If user picked a voice or default Li-mu, match flexibly (preferring Li-mu Enhanced/Nâng cao)
         if (state.maleVoiceName) {
           const targetNorm = normVoiceName(state.maleVoiceName);
-          const picked = cachedZhVoices.find(v => v.name === state.maleVoiceName || normVoiceName(v.name) === targetNorm)
-                      || (/國語|臺灣|台灣|tw/i.test(state.maleVoiceName) ? cachedZhVoices.find(v => /zh[-_]tw/i.test(v.lang) && /google|國語|台灣|臺灣/i.test(v.name)) : null);
+          const picked = (/li[-_\s]?mu/i.test(state.maleVoiceName) ? findPreferredLiMu(cachedZhVoices) : null)
+                      || cachedZhVoices.find(v => v.name === state.maleVoiceName || normVoiceName(v.name) === targetNorm)
+                      || (/國語|臺灣|台灣|tw/i.test(state.maleVoiceName) ? findPreferredGoogleTw(cachedZhVoices) : null);
           if (picked) return { voice: picked, isTrueMale: MALE_VOICE_RE.test(picked.name) };
         }
-        // 2. Look for genuine male voice across zh-CN / zh-TW / zh-HK
+        // 2. Always prefer Li-mu first, then any other genuine male voice across zh-CN / zh-TW / zh-HK
+        const limuVoice = findPreferredLiMu(cachedZhVoices);
+        if (limuVoice) return { voice: limuVoice, isTrueMale: true };
         const maleVoice = cachedZhVoices.find(v => MALE_VOICE_RE.test(v.name));
         if (maleVoice) return { voice: maleVoice, isTrueMale: true };
         // 3. Fallback: Google zh-TW voice (which supports low pitch 0.40 cleanly on Chrome)
@@ -3399,7 +3411,8 @@
           if (chosenVoice.lang) utter.lang = chosenVoice.lang;
           if (profile.gender === 'male') {
             if (isTrueMale) {
-              utter.pitch = Math.min(1.05, Math.max(0.72, profile.pitch));
+              // Natural rich tone for true male voices like Li-mu (Nâng cao)
+              utter.pitch = profile.pitch > 1.05 ? 1.06 : (profile.pitch < 0.80 ? 0.90 : 0.96);
             } else {
               // Lock tightly to user's malePitchBase (default 0.40) so it matches the tested voice exactly
               const delta = profile.pitch > 1.05 ? 0.04 : 0;
@@ -4340,7 +4353,8 @@
             voices.forEach(v => {
               const tag = MALE_VOICE_RE.test(v.name) ? ' [Nam]' : (FEMALE_VOICE_RE.test(v.name) ? ' [Nữ]' : '');
               const isMatch = !matchedOnce && (
-                (selectedName && (v.name === selectedName || normVoiceName(v.name) === targetNorm))
+                (isMaleDropdown && (!selectedName || /li[-_\s]?mu/i.test(selectedName)) && /li[-_\s]?mu/i.test(v.name))
+                || (selectedName && (v.name === selectedName || normVoiceName(v.name) === targetNorm))
                 || (isMaleDropdown && (!selectedName || /國語|臺灣|台灣/i.test(selectedName)) && /google/i.test(v.name) && /zh[-_]tw/i.test(v.lang))
               );
               if (isMatch) matchedOnce = true;
