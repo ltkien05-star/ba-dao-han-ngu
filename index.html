@@ -3078,7 +3078,7 @@
       maleVoiceName: 'Google 國語（臺灣）',
       femaleVoiceName: '',
       malePitchBase: 0.40,
-      voicePresetVersion: 2,
+      voicePresetVersion: 3,
       xp: 0,
       streak: 0,
       completedStages: {}, // { 'ceo-1': 'crit' | 'mid' | 'weak' }
@@ -3111,7 +3111,7 @@
           state.streak = Number(parsed.streak) || 0;
           state.showPinyin = parsed.showPinyin !== undefined ? Boolean(parsed.showPinyin) : true;
           state.soundEnabled = parsed.soundEnabled !== undefined ? Boolean(parsed.soundEnabled) : true;
-          if (parsed.voicePresetVersion >= 2) {
+          if (parsed.voicePresetVersion >= 3) {
             state.maleVoiceName = typeof parsed.maleVoiceName === 'string' ? parsed.maleVoiceName : 'Google 國語（臺灣）';
             state.malePitchBase = typeof parsed.malePitchBase === 'number' ? parsed.malePitchBase : 0.40;
           } else {
@@ -3139,7 +3139,7 @@
           maleVoiceName: state.maleVoiceName,
           femaleVoiceName: state.femaleVoiceName,
           malePitchBase: state.malePitchBase,
-          voicePresetVersion: 2,
+          voicePresetVersion: 3,
           lang: state.lang,
           completedStages: state.completedStages,
           savedVocab: state.savedVocab,
@@ -3293,10 +3293,20 @@
     };
 
     let cachedZhVoices = [];
+    function findPreferredGoogleTw(voices) {
+      return voices.find(v => /google/i.test(v.name) && /zh[-_]tw/i.test(v.lang))
+          || voices.find(v => /國語|臺灣|台灣/i.test(v.name) && /zh[-_]tw/i.test(v.lang));
+    }
+
     function refreshZhVoices() {
       if (!('speechSynthesis' in window)) return;
       const all = window.speechSynthesis.getVoices() || [];
       cachedZhVoices = all.filter(v => v.lang && v.lang.toLowerCase().startsWith('zh'));
+      // Automatically bind exact browser string for default Google 國語（臺灣） (zh-TW)
+      if (cachedZhVoices.length && (!state.maleVoiceName || /國語|臺灣|台灣/i.test(state.maleVoiceName))) {
+        const gTw = findPreferredGoogleTw(cachedZhVoices);
+        if (gTw) state.maleVoiceName = gTw.name;
+      }
     }
     if ('speechSynthesis' in window) {
       refreshZhVoices();
@@ -3391,9 +3401,9 @@
             if (isTrueMale) {
               utter.pitch = Math.min(1.05, Math.max(0.72, profile.pitch));
             } else {
-              // Strictly stay in deep masculine range anchored to user's malePitchBase (default 0.40)
-              const delta = profile.pitch > 1.0 ? 0.06 : (profile.pitch < 0.78 ? -0.04 : 0);
-              utter.pitch = Math.min(0.52, Math.max(0.32, state.malePitchBase + delta));
+              // Lock tightly to user's malePitchBase (default 0.40) so it matches the tested voice exactly
+              const delta = profile.pitch > 1.05 ? 0.04 : 0;
+              utter.pitch = Math.min(0.48, Math.max(0.35, state.malePitchBase + delta));
             }
           }
         }
@@ -4323,17 +4333,24 @@
             ? `Tìm thấy ${voices.length} giọng tiếng Trung trên thiết bị (gồm ${maleCount} giọng Nam). Anh có thể chọn giọng ưng ý nhất bên dưới:`
             : `Thiết bị hiện có ${voices.length} giọng tiếng Trung và chưa cài gói giọng Nam riêng. App đang tự động hạ trầm giọng nội bộ (anh có thể kéo thanh Pitch bên dưới để chỉnh độ trầm).`;
 
-          const buildOpts = (selectedName, autoLabel) => {
+          const buildOpts = (selectedName, autoLabel, isMaleDropdown) => {
             const opts = [`<option value="">${autoLabel}</option>`];
+            const targetNorm = normVoiceName(selectedName);
+            let matchedOnce = false;
             voices.forEach(v => {
               const tag = MALE_VOICE_RE.test(v.name) ? ' [Nam]' : (FEMALE_VOICE_RE.test(v.name) ? ' [Nữ]' : '');
-              const sel = v.name === selectedName ? 'selected' : '';
+              const isMatch = !matchedOnce && (
+                (selectedName && (v.name === selectedName || normVoiceName(v.name) === targetNorm))
+                || (isMaleDropdown && (!selectedName || /國語|臺灣|台灣/i.test(selectedName)) && /google/i.test(v.name) && /zh[-_]tw/i.test(v.lang))
+              );
+              if (isMatch) matchedOnce = true;
+              const sel = isMatch ? 'selected' : '';
               opts.push(`<option value="${v.name.replace(/"/g, '&quot;')}" ${sel}>${v.name} (${v.lang})${tag}</option>`);
             });
             return opts.join('');
           };
-          maleSelect.innerHTML = buildOpts(state.maleVoiceName, 'Tự động chọn giọng Nam trầm nhất');
-          femaleSelect.innerHTML = buildOpts(state.femaleVoiceName, 'Tự động chọn giọng Nữ chuẩn');
+          maleSelect.innerHTML = buildOpts(state.maleVoiceName, 'Tự động chọn giọng Nam trầm nhất', true);
+          femaleSelect.innerHTML = buildOpts(state.femaleVoiceName, 'Tự động chọn giọng Nữ chuẩn', false);
         }
         pitchInput.value = state.malePitchBase;
         pitchVal.textContent = Number(state.malePitchBase).toFixed(2);
